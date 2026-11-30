@@ -1,0 +1,140 @@
+/* ---------- Coach cards premium: animated numbers, macro bars, steppers, saved tick, ring ---------- */
+:root { --mp: #38bdf8; --mc: #fbbf24; --mf: #f472b6; }
+
+/* card entrance + bubble arrival */
+.coach-panel .ccard-in { animation: ccIn2 .34s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes ccIn2 { from { opacity: 0; transform: translateY(14px) scale(.97); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.coach-panel .cbw.bot .cbub.fresh { animation: bubGlow 1.1s ease-out; }
+@keyframes bubGlow { 0% { box-shadow: 0 0 0 0 rgba(25, 230, 140, .4), 0 0 24px rgba(25, 230, 140, .22); } 100% { box-shadow: 0 0 0 12px rgba(25, 230, 140, 0), 0 0 0 rgba(25, 230, 140, 0); } }
+
+.coach-panel .fc-card { gap: 10px; padding: 14px; }
+.coach-panel .fc-title { font-size: 14.5px; }
+.ck-count { margin-left: auto; padding: 1px 8px; border-radius: 99px; background: rgba(25, 230, 140, .14); color: var(--primary); font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+
+/* ----- macros ----- */
+.ck-pcf { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
+.ck-pcf > span { display: inline-flex; align-items: center; gap: 5px; }
+.ck-pcf b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ck-pcf i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.ck-pcf .p i { background: var(--mp); } .ck-pcf .c i { background: var(--mc); } .ck-pcf .f i { background: var(--mf); }
+.ck-pcf.sm { font-size: 11px; gap: 3px 10px; }
+.ck-macros { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ck-kcal { display: flex; align-items: baseline; gap: 4px; }
+.ck-kcal b { font-size: 17px; font-style: italic; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ck-kcal small { color: var(--dim); font-size: 11px; }
+.ck-macros.big { flex-direction: column; align-items: flex-start; gap: 4px; }
+.ck-macros.big .ck-kcal b { font-size: 30px; line-height: 1; color: var(--primary); }
+.ck-macros.big .ck-pcf { font-size: 12px; }
+.ck-mbar { display: flex; width: 100%; height: 5px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .07); gap: 2px; }
+.ck-mbar i { display: block; height: 100%; border-radius: 99px; }
+.ck-mbar .m-p { background: var(--mp); } .ck-mbar .m-c { background: var(--mc); } .ck-mbar .m-f { background: var(--mf); }
+
+/* ----- option rows ----- */
+.fc-opts { display: flex; flex-direction: column; gap: 8px; }
+.coach-panel .fc-opt { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: start; padding: 11px 12px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .025)); transition: border-color .18s, background .18s, box-shadow .18s; }
+.coach-panel .fc-opt:hover { border-color: rgba(25, 230, 140, .55); background: linear-gradient(180deg, rgba(25, 230, 140, .1), rgba(25, 230, 140, .025)); box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
+.fc-opt-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fc-opt-main b { font-weight: 700; font-size: 12.8px; line-height: 1.3; }
+.fc-opt-kcal { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.fc-opt-kcal b { font-size: 18px; font-style: italic; font-weight: 800; color: var(--primary); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fc-opt-kcal small { color: var(--dim); font-size: 10px; max-width: 110px; }
+.fc-opt-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.fc-opt .ck-mbar { grid-column: 1 / -1; }
+.ck-count + * { margin-left: 0; }
+.fc-sec-h .ck-count { margin-left: 4px; }
+
+/* ----- portion step ----- */
+.ck-base, .ck-total { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .07); }
+.ck-total { border-color: rgba(25, 230, 140, .45); background: linear-gradient(180deg, rgba(25, 230, 140, .1), rgba(25, 230, 140, .03)); }
+.ck-chipsrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.ck-chipsrow button { padding: 4px 11px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04); color: var(--muted); font-size: 11.5px; font-weight: 600; transition: .15s; }
+.ck-chipsrow button:hover { color: var(--primary); border-color: var(--primary); }
+.ck-chipsrow button.on { background: rgba(25, 230, 140, .16); border-color: var(--primary); color: var(--primary); }
+.ck-step { display: flex; flex-direction: column; gap: 3px; }
+.ck-step > span { font-size: 10.5px; color: var(--dim); font-weight: 600; }
+.ck-step > div { display: flex; align-items: center; border-radius: 12px; border: 1px solid var(--input-border); background: var(--input-bg); overflow: hidden; }
+.ck-step:focus-within > div { border-color: var(--primary); box-shadow: var(--focus-ring); }
+.ck-step button { width: 34px; height: 36px; border: 0; background: transparent; color: var(--muted); font-size: 17px; font-weight: 700; flex-shrink: 0; transition: background .15s, color .15s; }
+.ck-step button:hover { background: rgba(25, 230, 140, .12); color: var(--primary); }
+.ck-step button:active { transform: scale(.9); }
+.ck-step input { flex: 1; min-width: 0; width: 100%; height: 36px; border: 0; background: transparent; color: var(--text); text-align: center; font-weight: 700; font-size: 13px; outline: none; font-variant-numeric: tabular-nums; }
+.ck-step em { font-style: normal; color: var(--dim); font-size: 11px; }
+.ck-seg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .07); }
+.ck-seg button { position: relative; padding: 7px 2px; border: 0; background: none; color: var(--muted); font-size: 11.5px; font-weight: 600; border-radius: 11px; }
+.ck-seg button > span:not(.ck-seg-pill) { position: relative; z-index: 1; }
+.ck-seg button.on { color: #032016; font-weight: 800; }
+.ck-seg-pill { position: absolute; inset: 0; border-radius: 11px; background: linear-gradient(135deg, #22f2a4, #14c985); box-shadow: 0 4px 14px rgba(25, 230, 140, .28); }
+
+/* ----- confirm button: halka shimmer ----- */
+.coach-panel .fc-confirm { position: relative; overflow: hidden; border-radius: 14px; padding: 12px; background: linear-gradient(135deg, #22f2a4, #14c985 60%, #10b3a0); }
+.coach-panel .fc-confirm:not(:disabled)::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-18deg); animation: fcShine 3.2s ease-in-out infinite; }
+@keyframes fcShine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+.coach-panel .fc-confirm:active:not(:disabled) { transform: scale(.985); }
+
+/* ----- saved banner: tick khud draw hota hai ----- */
+.ck-saved { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 18px; border: 1px solid rgba(25, 230, 140, .5); background: linear-gradient(180deg, rgba(25, 230, 140, .16), rgba(25, 230, 140, .05)); font-weight: 600; font-size: 12.8px; }
+.ck-saved.inner { padding: 10px 12px; border-radius: 14px; }
+.ck-saved-t { min-width: 0; }
+.ck-saved-err { width: 100%; }
+.ck-tick { position: relative; width: 28px; height: 28px; flex-shrink: 0; color: var(--primary); }
+.ck-tick svg { width: 100%; height: 100%; overflow: visible; }
+.ck-c { stroke: currentColor; stroke-width: 1.8; stroke-dasharray: 63; stroke-dashoffset: 63; animation: ckDraw .5s ease-out forwards; }
+.ck-p { stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 18; stroke-dashoffset: 18; animation: ckDraw .32s .38s ease-out forwards; }
+.ck-tick::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--primary); opacity: 0; animation: ckRing .7s .45s ease-out; }
+@keyframes ckDraw { to { stroke-dashoffset: 0; } }
+@keyframes ckRing { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
+
+/* ----- skeleton ----- */
+.ck-skel { display: flex; flex-direction: column; gap: 8px; }
+.ck-skel i { display: block; height: 62px; border-radius: 14px; background: linear-gradient(100deg, rgba(255, 255, 255, .04) 30%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .04) 70%); background-size: 220% 100%; animation: ckShimmer 1.3s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
+@keyframes ckShimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+/* ----- workout rows ----- */
+.coach-panel .fc-ex { border-radius: 14px; border: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02)); overflow: hidden; transition: border-color .2s, background .2s; }
+.coach-panel .fc-ex.on { border-color: rgba(25, 230, 140, .6); background: linear-gradient(180deg, rgba(25, 230, 140, .09), rgba(25, 230, 140, .02)); }
+.coach-panel .fc-ex-edit { padding: 0 12px 12px; gap: 8px; overflow: hidden; }
+.fc-ex-head { cursor: pointer; }
+.coach-panel .fc-check { transition: background .18s, border-color .18s; }
+
+/* ----- plan ----- */
+.ck-prog { display: flex; flex-direction: column; gap: 4px; padding: 11px 12px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .07); }
+.ck-prog small { color: var(--dim); font-size: 10.5px; }
+.ck-prog b { font-size: 19px; font-style: italic; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ck-prog b em { font-size: 11px; font-weight: 600; color: var(--dim); font-style: normal; }
+.coach-panel .fc-bar i { background: linear-gradient(90deg, #19e68c, #38bdf8); }
+.coach-panel .fc-bar i.alt { background: linear-gradient(90deg, #fbbf24, #f472b6); }
+.coach-panel .fc-rev-row { border-radius: 14px; border: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02)); transition: opacity .2s, border-color .2s; }
+.coach-panel .fc-rev-row.on { border-color: rgba(25, 230, 140, .35); }
+.coach-panel .fc-sum { border-radius: 14px; }
+.coach-panel .fc-sum b { font-variant-numeric: tabular-nums; }
+
+/* ----- day report ----- */
+.cd-top { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.ck-ring { position: relative; width: 112px; height: 112px; }
+.ck-ring svg { width: 100%; height: 100%; }
+.ck-ring-bg { fill: none; stroke: rgba(255, 255, 255, .08); stroke-width: 7; }
+.ck-ring-fg { fill: none; stroke: var(--primary); stroke-width: 7; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(25, 230, 140, .5)); }
+.ck-ring-fg.over { stroke: #fbbf24; filter: drop-shadow(0 0 6px rgba(251, 191, 36, .5)); }
+.ck-ring-t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ck-ring-t b { font-size: 21px; font-style: italic; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ck-ring-t small { margin-top: 3px; color: var(--dim); font-size: 10px; }
+.cd-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cd-side > div { display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; align-items: center; }
+.cd-side svg { color: var(--primary); grid-row: span 2; }
+.cd-side span { font-size: 12.5px; } .cd-side span b { font-weight: 800; font-style: italic; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cd-side small { color: var(--dim); font-size: 10.5px; }
+
+@media (max-width: 420px) { .cd-top { grid-template-columns: 1fr; justify-items: center; } .cd-side { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .coach-panel .ccard-in, .coach-panel .cbw.bot .cbub.fresh, .ck-skel i, .coach-panel .fc-confirm::after { animation: none !important; }
+  .ck-c, .ck-p { animation: none; stroke-dashoffset: 0; }
+  .ck-tick::after { display: none; }
+}
+
+/* ----- dropdown / date picker: dark theme (warna options safed par safed likhe nazar aate hain) ----- */
+.coach-panel select, .coach-panel input[type='date'] { color-scheme: dark; }
+.coach-panel select option, .coach-panel select optgroup { background: #0b1c20; color: #e8fff6; }
+.coach-panel select option:checked { background: #14c985; color: #032016; }
+.coach-panel .fc-rev-main { min-width: 0; }
+.coach-panel .fc-rev-sub { flex-wrap: wrap; row-gap: 6px; }
+.coach-panel .fc-rev-sub select { max-width: 120px; }

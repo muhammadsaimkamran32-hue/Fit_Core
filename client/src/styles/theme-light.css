@@ -1,0 +1,68 @@
+/* FitTrack - Light theme (Module 12). Sirf user area par lagta hai; admin ka red theme untouched. */
+[data-area='user'][data-theme='dark'] { color-scheme: dark; }
+
+[data-area='user'][data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4faf8;
+  --surface: #ffffff;
+  --surface-2: rgba(11, 42, 35, 0.04);
+  --primary: #0aa866;
+  --primary-2: #078f57;
+  --primary-ink: #ffffff;
+  --accent: #0284c7;
+  --amber: #b45309;
+  --danger: #dc2626;
+  --success: #0aa866;
+  --text: #0b2a23;
+  --muted: #4a6a63;
+  --dim: #66827b;
+  --border: rgba(10, 168, 102, 0.3);
+  --border-soft: rgba(11, 42, 35, 0.12);
+  --card-bg: linear-gradient(160deg, #ffffff, #f0faf5 70%);
+  --card-shadow: 0 8px 28px rgba(11, 42, 35, 0.08);
+  --btn-bg: linear-gradient(135deg, #12b774, #0a9a61);
+  --btn-shadow: 0 8px 22px rgba(10, 168, 102, 0.28);
+  --input-bg: #ffffff;
+  --input-border: rgba(11, 42, 35, 0.2);
+  --focus-ring: 0 0 0 3px rgba(10, 168, 102, 0.2);
+  --sidebar-bg: linear-gradient(180deg, #ffffff, #eef7f3);
+  --nav-active-bg: rgba(10, 168, 102, 0.1);
+  --nav-active-border: rgba(10, 168, 102, 0.5);
+  --page-bg: radial-gradient(1100px 560px at 85% -10%, rgba(10, 168, 102, 0.09), transparent 60%),
+    radial-gradient(900px 520px at -10% 110%, rgba(2, 132, 199, 0.07), transparent 60%), #f4faf8;
+  --grad-text: linear-gradient(90deg, #0aa866, #0284c7);
+}
+
+/* Hardcoded white-alpha wale elements light par nazar nahi aate (:where => specificity kam, "on" states na tootein) */
+:where([data-area='user'][data-theme='light']) :is(.badge-neutral, .tone-neutral, .count-pill.soft) { background: rgba(11, 42, 35, 0.07); color: var(--muted); }
+:where([data-area='user'][data-theme='light']) .progress { background: rgba(11, 42, 35, 0.1); }
+:where([data-area='user'][data-theme='light']) .table tbody tr:hover { background: rgba(11, 42, 35, 0.04); }
+:where([data-area='user'][data-theme='light']) .toggle span { background: rgba(11, 42, 35, 0.2); }
+:where([data-area='user'][data-theme='light']) .lp-side i { background: rgba(11, 42, 35, 0.08); }
+
+/* Camera / chat screens apni dark styling ke saath rehti hain (dono themes mein readable) */
+[data-area='user'][data-theme='light'] :is(.fx-screen, .coach-panel) {
+  color-scheme: dark;
+  --surface: #061418;
+  --surface-2: rgba(255, 255, 255, 0.035);
+  --primary: #19e68c;
+  --primary-2: #12c97a;
+  --primary-ink: #03130c;
+  --accent: #38bdf8;
+  --amber: #fbbf24;
+  --danger: #f87171;
+  --success: #19e68c;
+  --text: #eafbf4;
+  --muted: #9bbdba;
+  --dim: #7fa39f;
+  --border: rgba(25, 230, 140, 0.22);
+  --border-soft: rgba(155, 189, 186, 0.14);
+  --card-bg: linear-gradient(160deg, rgba(25, 230, 140, 0.075), rgba(56, 189, 248, 0.035) 55%, rgba(6, 20, 24, 0.55));
+  --input-bg: rgba(255, 255, 255, 0.035);
+  --input-border: rgba(25, 230, 140, 0.22);
+  --btn-bg: linear-gradient(135deg, #1ce88f, #12c97a);
+  color: var(--text);
+}
+
+/* Segmented buttons ka selected state purane red colour par tha; ab teal (dono themes) */
+[data-area='user'] .seg button.on { background: var(--nav-active-bg); border-color: var(--primary); color: var(--primary); }

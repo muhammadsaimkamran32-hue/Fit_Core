@@ -1,0 +1,66 @@
+/* ===== Premium landing: hero carousel + image sections ===== */
+.hx { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - 64px); display: flex; flex-direction: column; justify-content: center; background: #04090b; }
+.hx-bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(900px 500px at 80% 10%, rgba(25,230,140,.18), transparent 60%), radial-gradient(800px 500px at 10% 90%, rgba(56,189,248,.14), transparent 60%), #04090b; }
+.hx-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.hx-slide.on { opacity: 1; }
+.hx-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 8s ease-out; }
+.hx-slide.on img { transform: scale(1); }
+.hx-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,9,11,.94) 0%, rgba(4,9,11,.74) 42%, rgba(4,9,11,.35) 100%), linear-gradient(180deg, rgba(4,9,11,.35) 0%, transparent 30%, rgba(4,9,11,.2) 65%, #04090b 100%); }
+.hx-in { width: 100%; max-width: 1180px; margin: 0 auto; padding: 72px 24px 150px; }
+.hx-copy { gap: 22px; max-width: 640px; }
+.hx h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.04; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+.hx-lead { font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.75; color: #cfe3df; max-width: 540px; }
+.hx-btn { padding: 14px 26px; font-size: 15px; }
+.hx-ghost { background: rgba(255,255,255,.08); backdrop-filter: blur(10px); border-color: rgba(255,255,255,.28); }
+.hx-stats { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+.hx-stats > div { padding: 12px 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,.14); background: rgba(6,20,24,.55); backdrop-filter: blur(12px); min-width: 120px; }
+.hx-stats b { display: block; font-size: 22px; font-style: italic; font-weight: 800; color: var(--primary); }
+.hx-stats span { font-size: 12px; color: #b9d3cf; }
+
+.hx-ctrl { position: absolute; left: 0; right: 0; bottom: 0; max-width: 1180px; margin: 0 auto; padding: 0 24px 28px; display: flex; align-items: flex-end; gap: 20px; }
+.hx-cap { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.hx-cap span { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--primary); font-weight: 700; }
+.hx-cap b { font-size: clamp(14px, 1.8vw, 18px); font-weight: 600; color: #fff; font-style: normal; }
+.hx-dots { display: flex; gap: 8px; align-items: center; }
+.hx-dot { all: unset; cursor: pointer; width: 34px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.28); position: relative; overflow: hidden; transition: width .3s; }
+.hx-dot.on { width: 56px; }
+.hx-dot:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.hx-dot i { position: absolute; inset: 0; background: var(--primary); transform-origin: left; animation: hxfill linear forwards; }
+@keyframes hxfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hx-arrows { display: flex; gap: 8px; }
+.hx-arrow { all: unset; cursor: pointer; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 1px solid rgba(255,255,255,.28); background: rgba(6,20,24,.5); backdrop-filter: blur(10px); transition: .2s; }
+.hx-arrow:hover { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.hx-arrow:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* Showcase */
+.sc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.sc-card { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 3 / 4; border: 1px solid var(--border-soft); background: linear-gradient(160deg, rgba(25,230,140,.15), rgba(6,20,24,.9)); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.sc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+.sc-card:hover img { transform: scale(1.08); }
+.sc-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(4,9,11,.92) 100%); }
+.sc-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
+.sc-body h3 { font-size: 17px; color: #fff; }
+.sc-body p { font-size: 12.5px; color: #c4dad6; line-height: 1.5; }
+
+/* About photo + CTA background */
+.about-photo { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--border-soft); background: linear-gradient(160deg, rgba(25,230,140,.15), rgba(6,20,24,.9)); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cta-img { position: relative; overflow: hidden; isolation: isolate; padding: clamp(56px, 9vw, 96px) 24px; }
+.cta-img .cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.cta-img::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4,9,11,.8), rgba(4,9,11,.88)); }
+
+@media (max-width: 1023px) { .sc-grid { grid-template-columns: repeat(2, 1fr); } .hx-in { padding-bottom: 140px; } }
+@media (max-width: 640px) {
+  .hx { min-height: calc(100svh - 58px); }
+  .hx-in { padding: 44px 18px 150px; }
+  .hx-shade { background: linear-gradient(180deg, rgba(4,9,11,.8) 0%, rgba(4,9,11,.72) 55%, #04090b 100%); }
+  .hx-stats { gap: 10px; }
+  .hx-stats > div { min-width: 0; flex: 1 1 calc(50% - 10px); padding: 10px 14px; }
+  .hx-ctrl { flex-wrap: wrap; padding: 0 18px 20px; gap: 14px; }
+  .hx-cap { flex: 1 1 100%; }
+  .hx-dots { flex: 1; }
+  .hx-dot { width: 22px; } .hx-dot.on { width: 40px; }
+  .sc-grid { gap: 12px; } .sc-card { border-radius: 16px; } .sc-body { padding: 14px; } .sc-body h3 { font-size: 14px; } .sc-body p { font-size: 11.5px; }
+}
+@media (max-width: 380px) { .sc-grid { grid-template-columns: 1fr; } .sc-card { aspect-ratio: 4 / 3; } }
+@media (prefers-reduced-motion: reduce) { .hx-slide, .hx-slide img, .sc-card img { transition: none; } .hx-dot i { animation: none; transform: scaleX(1); } }

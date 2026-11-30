@@ -1,0 +1,33 @@
+/* FITCORE (Owner Console) - Red/Black theme  (Admin PDF se) */
+[data-area='admin'] {
+  --bg: #0a0a0b;
+  --surface: #141416;
+  --surface-2: #1b1b1f;
+  --primary: #f4284a;
+  --primary-2: #a80f2a;
+  --primary-ink: #ffffff;
+  --accent: #ff6b81;
+  --amber: #f5c542;
+  --danger: #f4284a;
+  --success: #3ddc84;
+  --text: #f5f5f6;
+  --muted: #a1a1a8;
+  --dim: #6e6e76;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-soft: rgba(255, 255, 255, 0.06);
+  --card-bg: linear-gradient(180deg, #1a1a1d, #151518);
+  --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --btn-bg: linear-gradient(180deg, #ff3355, #b3102c);
+  --btn-shadow: 0 8px 24px rgba(244, 40, 74, 0.35);
+  --input-bg: #101012;
+  --input-border: rgba(255, 255, 255, 0.09);
+  --focus-ring: 0 0 0 3px rgba(244, 40, 74, 0.22);
+  --sidebar-bg: #0e0e0f;
+  --nav-active-bg: linear-gradient(90deg, rgba(244, 40, 74, 0.22), rgba(244, 40, 74, 0.04));
+  --nav-active-border: #f4284a;
+  --heading-style: normal;
+  --heading-weight: 700;
+  --page-bg: radial-gradient(900px 480px at 95% -10%, rgba(244, 40, 74, 0.12), transparent 60%),
+    radial-gradient(800px 500px at 0% 110%, rgba(168, 15, 42, 0.14), transparent 60%), #0a0a0b;
+  --grad-text: linear-gradient(90deg, #ff3355, #ff8a9b);
+}

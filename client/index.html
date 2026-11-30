@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-area="user">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04090B" />
+    <title>FitTrack</title>
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('ft-display') || '{}');
+          var t = p.theme === 'light' || p.theme === 'system' ? p.theme : 'dark';
+          if (t === 'system') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

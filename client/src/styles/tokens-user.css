@@ -1,0 +1,33 @@
+/* FitTrack (User Area) - Dark Teal theme  (Style Guide PDF se) */
+[data-area='user'] {
+  --bg: #04090b;
+  --surface: #061418;
+  --surface-2: rgba(255, 255, 255, 0.035);
+  --primary: #19e68c;
+  --primary-2: #12c97a;
+  --primary-ink: #03130c;
+  --accent: #38bdf8;
+  --amber: #fbbf24;
+  --danger: #f87171;
+  --success: #19e68c;
+  --text: #eafbf4;
+  --muted: #9bbdba;
+  --dim: #7fa39f;
+  --border: rgba(25, 230, 140, 0.22);
+  --border-soft: rgba(155, 189, 186, 0.14);
+  --card-bg: linear-gradient(160deg, rgba(25, 230, 140, 0.075), rgba(56, 189, 248, 0.035) 55%, rgba(6, 20, 24, 0.55));
+  --card-shadow: 0 10px 40px rgba(25, 230, 140, 0.06);
+  --btn-bg: linear-gradient(135deg, #1ce88f, #12c97a);
+  --btn-shadow: 0 8px 26px rgba(25, 230, 140, 0.3);
+  --input-bg: rgba(255, 255, 255, 0.035);
+  --input-border: rgba(25, 230, 140, 0.22);
+  --focus-ring: 0 0 0 3px rgba(25, 230, 140, 0.18);
+  --sidebar-bg: linear-gradient(180deg, #061418, #04090b);
+  --nav-active-bg: rgba(25, 230, 140, 0.1);
+  --nav-active-border: rgba(25, 230, 140, 0.5);
+  --heading-style: italic;
+  --heading-weight: 800;
+  --page-bg: radial-gradient(1100px 560px at 85% -10%, rgba(25, 230, 140, 0.09), transparent 60%),
+    radial-gradient(900px 520px at -10% 110%, rgba(56, 189, 248, 0.08), transparent 60%), #04090b;
+  --grad-text: linear-gradient(90deg, #19e68c, #38bdf8);
+}

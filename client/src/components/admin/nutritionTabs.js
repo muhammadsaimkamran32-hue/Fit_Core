@@ -1,0 +1,2 @@
+// Nutrition Management ke 3 tabs (SectionTabs ko diye jate hain)
+export const NUTRITION_TABS = [['/admin/nutrition', 'Food Items', true], ['/admin/nutrition/info', 'Nutrition Information'], ['/admin/nutrition/categories', 'Categories']];

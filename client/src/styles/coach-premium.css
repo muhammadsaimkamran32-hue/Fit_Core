@@ -1,0 +1,110 @@
+/* ---------- Coach premium layer: orb, launcher, chat style, composer (sabse AAKHIR mein load hota hai) ---------- */
+
+/* ===== The orb: coach ka chehra. State chat ke saath badalti hai ===== */
+.orb { --s: 40px; --w: calc(var(--s) * .07); position: relative; display: inline-grid; place-items: center; width: var(--s); height: var(--s); flex-shrink: 0; border-radius: 50%; }
+.orb-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #19e68c, #38bdf8, rgba(167, 139, 250, 0) 55%, #19e68c); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--w) - 1px), #000 calc(100% - var(--w))); mask: radial-gradient(farthest-side, transparent calc(100% - var(--w) - 1px), #000 calc(100% - var(--w))); animation: orbSpin 9s linear infinite; }
+.orb-core { position: absolute; inset: calc(var(--s) * .12); border-radius: 50%; background: radial-gradient(circle at 32% 26%, #d9fff1 0, #54f6b4 26%, #19e68c 52%, #0a8f6a 100%); box-shadow: 0 0 calc(var(--s) * .45) rgba(25, 230, 140, .4), inset 0 calc(var(--s) * -.08) calc(var(--s) * .16) rgba(0, 60, 40, .35); animation: orbBreath 4.2s ease-in-out infinite; }
+.orb-ecg { position: relative; width: calc(var(--s) * .52); height: auto; color: #03281d; overflow: visible; }
+.orb-ecg path { stroke-dasharray: .5 1; animation: orbEcg 2.6s linear infinite; }
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+@keyframes orbBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes orbEcg { from { stroke-dashoffset: .5; } to { stroke-dashoffset: -1; } }
+.orb[data-state='thinking'] .orb-ring { animation-duration: 1.1s; }
+.orb[data-state='thinking'] .orb-core { animation-duration: 1.1s; }
+.orb[data-state='thinking'] .orb-ecg path { animation-duration: .9s; }
+.orb[data-state='listening'] { filter: hue-rotate(-145deg) saturate(1.25); }
+.orb[data-state='listening'] .orb-core { animation-duration: .8s; }
+.orb[data-state='listening'] .orb-ecg path { animation-duration: .7s; }
+.orb[data-state='happy'] .orb-core { animation: orbPop .8s cubic-bezier(.2, 1.4, .4, 1); }
+.orb[data-state='happy']::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #19e68c; animation: orbRipple .9s ease-out forwards; }
+@keyframes orbPop { 0% { transform: scale(1); } 35% { transform: scale(1.2); filter: brightness(1.25); } 100% { transform: scale(1); } }
+@keyframes orbRipple { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
+/* purane messages ke avatar: shaant */
+.orb[data-state='still'] .orb-ring, .orb[data-state='still'] .orb-core { animation: none; }
+.orb[data-state='still'] .orb-ecg path { animation: none; stroke-dasharray: none; }
+
+/* ===== Launcher ===== */
+.coach-fab { width: 66px; height: 66px; padding: 0; border: 1px solid rgba(25, 230, 140, .32); background: radial-gradient(circle at 30% 22%, #11352f 0%, #07171b 70%); box-shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 0 0 6px rgba(25, 230, 140, .06), 0 0 34px rgba(25, 230, 140, .22); }
+.coach-fab:focus-visible, .coach-go:focus-visible, .coach-tile:focus-visible, .coach-lang:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.coach-hint { position: fixed; right: 100px; bottom: 36px; z-index: 89; padding: 9px 14px; border-radius: 14px 14px 4px 14px; background: rgba(8, 24, 26, .92); border: 1px solid rgba(25, 230, 140, .35); backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); color: var(--text); font-size: 12.5px; font-weight: 600; pointer-events: none; }
+
+/* ===== Panel ===== */
+.coach-panel { width: min(440px, calc(100vw - 24px)); height: min(700px, calc(100dvh - 44px)); border-radius: 26px; border: 1px solid rgba(255, 255, 255, .09); background: radial-gradient(120% 55% at 0% 0%, rgba(25, 230, 140, .11), transparent 60%), radial-gradient(90% 45% at 100% 100%, rgba(56, 189, 248, .09), transparent 60%), linear-gradient(180deg, #0a1c20, #07151a); box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(25, 230, 140, .06); }
+.coach-panel .coach-head { gap: 12px; padding: 14px 14px 12px; border-bottom: 1px solid rgba(255, 255, 255, .06); background: linear-gradient(180deg, rgba(255, 255, 255, .03), transparent); }
+.coach-panel .coach-head b { font-size: 15.5px; letter-spacing: .01em; }
+.coach-panel .coach-status { height: 17px; }
+.coach-panel .coach-head small { display: flex; align-items: center; gap: 6px; font-size: 11.5px; }
+.coach-live { width: 7px; height: 7px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 0 rgba(37, 211, 102, .6); animation: coachLive 2.4s ease-out infinite; }
+@keyframes coachLive { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); } 100% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); } }
+.coach-panel .coach-body { padding: 16px 14px 10px; gap: 10px; background-image: radial-gradient(rgba(25, 230, 140, .045) 1px, transparent 1.4px); background-size: 20px 20px; }
+
+/* ===== Khali chat ===== */
+.coach-panel .coach-hello { align-self: stretch; max-width: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 4px 4px; border: 0; background: none; text-align: center; }
+.coach-hello h3 { margin: 10px 0 0; font-size: 22px; font-weight: 800; font-style: italic; letter-spacing: -.01em; }
+.coach-hello p { margin: 0 0 12px; max-width: 30ch; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.coach-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.coach-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .025)); color: var(--text); text-align: left; animation: tileIn .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 70ms + 120ms); transition: transform .18s, border-color .18s, background .18s; }
+.coach-tile:hover { transform: translateY(-2px); border-color: rgba(25, 230, 140, .55); background: linear-gradient(180deg, rgba(25, 230, 140, .12), rgba(25, 230, 140, .03)); }
+.coach-tile b { font-size: 13px; font-weight: 700; }
+.coach-tile small { color: var(--dim); font-size: 11px; line-height: 1.35; }
+.coach-tile-ic { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 4px; border-radius: 10px; color: var(--primary); background: rgba(25, 230, 140, .12); }
+@keyframes tileIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* ===== Messages ===== */
+.coach-panel .cbub { padding: 9px 12px 7px 13px; font-size: 13.5px; line-height: 1.55; }
+.coach-panel .cbw .cbub.tail::before { display: none; }
+.coach-panel .cbw.me .cbub { background: linear-gradient(135deg, #22f2a4 0%, #14c985 60%, #10b3a0 100%); color: #032016; font-weight: 600; border-radius: 18px 18px 6px 18px; box-shadow: 0 6px 18px rgba(25, 230, 140, .18), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.coach-panel .cbw.bot .cbub { background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .035)); border: 1px solid rgba(255, 255, 255, .09); border-radius: 6px 18px 18px 18px; }
+.coach-panel .cbw .cbub.err { border-color: rgba(248, 113, 113, .5); }
+.coach-panel .cmsg.me .cbw { max-width: 84%; }
+.crow { display: flex; align-items: flex-start; gap: 8px; width: 100%; }
+.cav { margin-top: 2px; }
+.cstack { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.cstack .cbw { max-width: 94%; }
+.coach-panel .cbub.typing { display: inline-flex; gap: 5px; align-items: center; padding: 13px 15px; border-radius: 6px 18px 18px 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .09); }
+.coach-panel .cact { border-radius: 14px; background: rgba(25, 230, 140, .08); border-color: rgba(25, 230, 140, .3); }
+.coach-panel .csep span { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .07); }
+.ccard-in { animation-delay: calc(var(--i, 0) * 90ms); }
+.coach-panel .fc-card, .coach-panel .cd-card { border-radius: 18px; border: 1px solid rgba(255, 255, 255, .09); background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02)); }
+.coach-panel .fc-saved { border-color: rgba(25, 230, 140, .5); background: linear-gradient(180deg, rgba(25, 230, 140, .14), rgba(25, 230, 140, .05)); }
+
+/* ===== Chips + composer ===== */
+.coach-panel .coach-chips { padding: 6px 14px 2px; }
+.coach-panel .coach-chips button { border-radius: 99px; background: rgba(255, 255, 255, .045); border-color: rgba(255, 255, 255, .08); }
+.coach-composer { display: flex; align-items: flex-end; gap: 6px; margin: 8px 12px 12px; padding: 6px 6px 6px 16px; border-radius: 28px; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .045); transition: border-color .2s, box-shadow .2s; }
+.coach-composer:focus-within { border-color: rgba(25, 230, 140, .65); box-shadow: 0 0 0 3px rgba(25, 230, 140, .12); }
+.coach-composer.live { border-color: rgba(239, 68, 68, .7); box-shadow: 0 0 0 3px rgba(239, 68, 68, .14); }
+.coach-composer textarea { flex: 1; min-width: 0; min-height: 24px; max-height: 110px; padding: 10px 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; line-height: 1.4; outline: none; resize: none; field-sizing: content; }
+.coach-composer textarea:focus { border: 0; box-shadow: none; }
+.coach-composer .coach-lang { height: 40px; min-width: 40px; padding: 0 10px; border-radius: 20px; border: 0; background: transparent; color: var(--dim); font-weight: 700; font-size: 12px; }
+.coach-composer .coach-lang:hover { color: var(--primary); }
+.coach-go { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(135deg, #22f2a4, #14c985); color: #032016; box-shadow: 0 6px 18px rgba(25, 230, 140, .3); transition: filter .15s, box-shadow .15s; }
+.coach-go:hover:not(:disabled) { filter: brightness(1.08); }
+.coach-go:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+.coach-go.mic { background: rgba(255, 255, 255, .08); color: var(--text); box-shadow: none; }
+.coach-go.mic:hover:not(:disabled) { color: var(--primary); }
+.coach-go.rec { background: #ef4444; color: #fff; box-shadow: 0 0 0 0 rgba(239, 68, 68, .5); animation: fcRec 1.2s ease-out infinite; }
+.wave { display: inline-flex; align-items: center; gap: 3px; height: 24px; align-self: center; }
+.wave i { width: 3px; height: 100%; border-radius: 2px; background: #ef4444; animation: waveBar .9s ease-in-out infinite; }
+.wave i:nth-child(2) { animation-delay: .12s; }
+.wave i:nth-child(3) { animation-delay: .24s; }
+.wave i:nth-child(4) { animation-delay: .36s; }
+.wave i:nth-child(5) { animation-delay: .48s; }
+@keyframes waveBar { 0%, 100% { transform: scaleY(.22); } 50% { transform: scaleY(1); } }
+
+/* ===== Popups ===== */
+.coach-pop { border-radius: 16px; background: rgba(8, 24, 26, .94); backdrop-filter: blur(14px); border: 1px solid rgba(25, 230, 140, .32); box-shadow: 0 16px 44px rgba(0, 0, 0, .5), inset 3px 0 0 var(--primary); }
+.coach-pop.err { border-color: rgba(248, 113, 113, .45); box-shadow: 0 16px 44px rgba(0, 0, 0, .5), inset 3px 0 0 var(--danger); }
+
+/* ===== Mobile ===== */
+@media (max-width: 767px) {
+  .coach-panel { height: min(90dvh, 100dvh - 20px); border-radius: 26px 26px 0 0; }
+  .coach-hint { right: 90px; bottom: 26px; }
+  .coach-fab { width: 60px; height: 60px; }
+}
+
+/* ===== Motion kam karna ===== */
+@media (prefers-reduced-motion: reduce) {
+  .orb *, .orb::after, .coach-live, .coach-tile, .coach-go.rec, .wave i { animation: none !important; }
+  .orb-ecg path { stroke-dasharray: none; }
+}
